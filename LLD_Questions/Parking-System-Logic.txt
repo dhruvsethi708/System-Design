@@ -1,0 +1,17 @@
+Class	Real-World Entity	Purpose and Core Logic
+ParkingLot	The entire facility.	Entry Point. Manages the collection of Level objects. Its methods (park_vehicle, remove_vehicle) simply delegate the request to the underlying levels, iterating until a spot is found.
+Level	One floor or section.	Allocation Manager. Manages the array of ParkingSpot objects. It holds the crucial logic for searching for available space, especially the logic to find multiple contiguous spots for a Bus.
+ParkingSpot	A single painted space.	Unit of Storage. Stores the state (is_available, vehicle reference) and characteristics (spot_size, spot_number). It acts as the fundamental storage unit for a vehicle.
+Vehicle (Base)	Any car, bus, or bike.	Base Properties. Defines common features (license_plate, spots_needed) and the abstract method can_fit_in_spot.
+Bus, Car, Motorcycle	Specific vehicle types.	Behavior/Rules (Polymorphism). Implement the specific parking rules (can_fit_in_spot) for their type, dictating where they can legally park.
+Ticket	Parking receipt/record.	Time & Fee Data. Records parking duration (issue time/exit time) to facilitate billing.
+PaymentService	Billing system.	Transaction Logic. Contains the logic for calculating fees based on time and processing the final payment.
+
+
+💡 Necessity of Objects (OOD)
+We use Objects because they allow us to bundle data (state) and functions (behavior/logic) together, which is the core principle of Object-Oriented Programming (OOP).
+
+Component	Why Use an Object?	Example
+Vehicle	To encapsulate the rules and data for a specific vehicle. A Bus object knows it needs 5 spots and knows it only fits in LARGE spots, separating this complex logic from the ParkingSpot itself.	A Bus object has the data spots_needed=5 and the behavior can_fit_in_spot(spot).
+ParkingSpot	To maintain the state of each space independently. Each spot needs to track its own availability, size, and what's currently parked there.	A ParkingSpot object tracks its state (self.vehicle = Car123) and behavior (is_available()).
+Level	To manage a collection of subordinate objects (ParkingSpot) and apply complex search logic over them.	A Level object contains an array of ParkingSpot objects and the method park_vehicle to search the array.
